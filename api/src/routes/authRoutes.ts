@@ -1,6 +1,6 @@
-import { Router } from 'express';
-import { register, login, getMe } from '../controllers/authController.js';
-import { auth } from '../middleware/auth.js';
+import type { Router } from 'express';
+import { register, login, getMe } from '../controllers/authController.ts';
+import { auth } from '../middleware/auth.ts';
 
 const router = Router();
 

@@ -1,11 +1,11 @@
-import { Router } from 'express';
+import type { Router } from 'express';
 import { 
   getAdminStats,
   getMonitorStats,
   getStudentStats
-} from '../controllers/submissionController.js';
-import { auth } from '../middleware/auth.js';
-import { requireRole } from '../middleware/role.js';
+} from '../controllers/submissionController.ts';
+import { auth } from '../middleware/auth.ts';
+import { requireRole } from '../middleware/role.ts';
 
 const router = Router();
 

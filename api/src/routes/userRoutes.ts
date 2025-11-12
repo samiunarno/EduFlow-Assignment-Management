@@ -1,13 +1,13 @@
-import { Router } from 'express';
+import type { Router } from 'express';
 import { 
   getUsers, 
   getPendingUsers, 
   approveUser, 
   updateUserRole, 
   deleteUser 
-} from '../controllers/userController.js';
-import { auth } from '../middleware/auth.js';
-import { requireRole } from '../middleware/role.js';
+} from '../controllers/userController.ts';
+import { auth } from '../middleware/auth.ts';
+import { requireRole } from '../middleware/role.ts';
 
 const router = Router();
 

@@ -1,11 +1,11 @@
-import { Router } from 'express';
+import type { Router } from 'express';
 import { 
   createAssignment, 
   getAssignments, 
   getAssignment, 
   updateAssignment, 
   deleteAssignment 
-} from '../controllers/assignmentController.js';
+} from '../controllers/assignmentController.ts';
 import { 
   submitAssignment, 
   getSubmissions, 
@@ -13,10 +13,10 @@ import {
   getAdminStats,
   getMonitorStats,
   getStudentStats
-} from '../controllers/submissionController.js';
-import { auth } from '../middleware/auth.js';
-import { requireRole } from '../middleware/role.js';
-import { upload } from '../middleware/upload.js';
+} from '../controllers/submissionController.ts';
+import { auth } from '../middleware/auth.ts';
+import { requireRole } from '../middleware/role.ts';
+import { upload } from '../middleware/upload.ts';
 
 const router = Router();
 

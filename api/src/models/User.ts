@@ -1,6 +1,7 @@
 import mongoose, { Document, Schema } from 'mongoose';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 
+// ✅ Define the interface
 export interface IUser extends Document {
   name: string;
   email: string;
@@ -11,52 +12,60 @@ export interface IUser extends Document {
   comparePassword(password: string): Promise<boolean>;
 }
 
-const userSchema = new Schema<IUser>({
-  name: {
-    type: String,
-    required: true,
-    trim: true,
-    maxlength: 50
+// ✅ Define schema
+const userSchema = new Schema<IUser>(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 50,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: true,
+      minlength: 6,
+    },
+    role: {
+      type: String,
+      enum: ['admin', 'monitor', 'student'],
+      default: 'student',
+    },
+    approved: {
+      type: Boolean,
+      default: false,
+    },
   },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
-  },
-  password: {
-    type: String,
-    required: true,
-    minlength: 6
-  },
-  role: {
-    type: String,
-    enum: ['admin', 'monitor', 'student'],
-    default: 'student'
-  },
-  approved: {
-    type: Boolean,
-    default: false
-  }
-}, {
-  timestamps: true
-});
+  { timestamps: true }
+);
 
-userSchema.pre('save', async function(next) {
+// ✅ Password hashing middleware
+userSchema.pre<IUser>('save', async function (next) {
   if (!this.isModified('password')) return next();
-  
+
   try {
     const salt = await bcrypt.genSalt(12);
     this.password = await bcrypt.hash(this.password, salt);
     next();
-  } catch (error: any) {
-    next(error);
+  } catch (error) {
+    next(error as undefined);
   }
 });
 
-userSchema.methods.comparePassword = async function(password: string): Promise<boolean> {
+// ✅ Password comparison method
+userSchema.methods.comparePassword = async function (
+  password: string
+): Promise<boolean> {
   return bcrypt.compare(password, this.password);
 };
 
-export default mongoose.model<IUser>('User', userSchema);
+// ✅ Export model
+const User = mongoose.model<IUser>('User', userSchema);
+export default User;

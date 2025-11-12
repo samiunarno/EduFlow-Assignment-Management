@@ -1,5 +1,5 @@
-import { Response, NextFunction } from 'express';
-import { AuthRequest } from './auth.js';
+import type { Response, NextFunction } from 'express';
+import { AuthRequest } from './auth.ts';
 
 export const requireRole = (roles: string | string[]) => {
   return (req: AuthRequest, res: Response, next: NextFunction): void => {

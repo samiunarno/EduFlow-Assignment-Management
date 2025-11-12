@@ -1,9 +1,9 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import Joi from 'joi';
-import User from '../models/User.js';
-import { generateToken } from '../utils/generateToken.js';
-import { asyncHandler } from '../middleware/errorHandler.js';
-import { AuthRequest } from '../middleware/auth.js';
+import User from '../models/User.ts';
+import { generateToken } from '../utils/generateToken.ts';
+import { asyncHandler } from '../middleware/errorHandler.ts';
+import { AuthRequest } from '../middleware/auth.ts';
 
 // Validation schemas
 const registerSchema = Joi.object({

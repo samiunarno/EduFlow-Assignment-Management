@@ -1,8 +1,8 @@
-import { Response } from 'express';
+import type { Response } from 'express';
 import Joi from 'joi';
-import User from '../models/User.js';
-import { asyncHandler } from '../middleware/errorHandler.js';
-import { AuthRequest } from '../middleware/auth.js';
+import User from '../models/User.ts';
+import { asyncHandler } from '../middleware/errorHandler.ts';
+import { AuthRequest } from '../middleware/auth.ts';
 
 export const getUsers = asyncHandler(async (req: AuthRequest, res: Response) => {
   const users = await User.find({ approved: true }).select('-password');

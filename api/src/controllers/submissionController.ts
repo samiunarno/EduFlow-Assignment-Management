@@ -1,12 +1,12 @@
-import { Response } from 'express';
-import Assignment from '../models/Assignment.js';
-import Submission from '../models/Submission.js';
-import User from '../models/User.js';
-import { asyncHandler } from '../middleware/errorHandler.js';
-import { AuthRequest } from '../middleware/auth.js';
-import { validateFilename } from '../utils/validateFile.js';
-import { isDeadlinePassed } from '../utils/validateDeadline.js';
-import { sendAssignmentSubmission } from '../services/emailService.js';
+import type { Response } from 'express';
+import Assignment from '../models/Assignment.ts';
+import Submission from '../models/Submission.ts';
+import User from '../models/User.ts';
+import { asyncHandler } from '../middleware/errorHandler.ts';
+import { AuthRequest } from '../middleware/auth.ts';
+import { validateFilename } from '../utils/validateFile.ts';
+import { isDeadlinePassed } from '../utils/validateDeadline.ts';
+import { sendAssignmentSubmission } from '../services/emailService.ts';
 
 export const submitAssignment = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { id: assignmentId } = req.params;

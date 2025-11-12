@@ -1,17 +1,19 @@
-import { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
 
 export interface AppError extends Error {
   statusCode?: number;
   isOperational?: boolean;
 }
 
+// Error-handling middleware
 export const errorHandler = (
   err: AppError,
   req: Request,
   res: Response,
   next: NextFunction
 ): void => {
-  const { statusCode = 500, message } = err;
+  const statusCode = err.statusCode ?? 500;
+  const message = err.message || 'Something went wrong';
 
   console.error('Error:', err);
 
@@ -21,8 +23,11 @@ export const errorHandler = (
   });
 };
 
-export const asyncHandler = (fn: Function) => (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => Promise.resolve(fn(req, res, next)).catch(next);
+// Async wrapper for route handlers
+export const asyncHandler = (
+  fn: (req: Request, res: Response, next: NextFunction) => Promise<any>
+): RequestHandler => {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+};

@@ -4,11 +4,11 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 
-import { errorHandler } from './middleware/errorHandler.js';
-import authRoutes from './routes/authRoutes.js';
-import userRoutes from './routes/userRoutes.js';
-import assignmentRoutes from './routes/assignmentRoutes.js';
-import statsRoutes from './routes/statsRoutes.js';
+import { errorHandler } from './middleware/errorHandler.ts';
+import authRoutes from './routes/authRoutes.ts';
+import userRoutes from './routes/userRoutes.ts';
+import assignmentRoutes from './routes/assignmentRoutes.ts';
+import statsRoutes from './routes/statsRoutes.ts';
 
 dotenv.config();
 

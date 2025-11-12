@@ -1,8 +1,8 @@
-import { Response } from 'express';
+import type { Response } from 'express';
 import Joi from 'joi';
-import Assignment from '../models/Assignment.js';
-import { asyncHandler } from '../middleware/errorHandler.js';
-import { AuthRequest } from '../middleware/auth.js';
+import Assignment from '../models/Assignment.ts';
+import { asyncHandler } from '../middleware/errorHandler.ts';
+import { AuthRequest } from '../middleware/auth.ts';
 
 const assignmentSchema = Joi.object({
   title: Joi.string().min(1).max(200).required(),

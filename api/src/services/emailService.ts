@@ -1,4 +1,4 @@
-import createTransporter from '../config/email.js';
+import createTransporter from '../config/email.ts';
 
 export interface EmailOptions {
   to: string;

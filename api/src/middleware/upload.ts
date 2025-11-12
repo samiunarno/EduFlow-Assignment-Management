@@ -1,5 +1,5 @@
 import multer from 'multer';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 // Use memory storage for file uploads (no local storage)
 const storage = multer.memoryStorage();
